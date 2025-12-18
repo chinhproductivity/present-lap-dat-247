@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lắp Đặt 247 - Giải Pháp Hậu Mãi Toàn Quốc</title>
+    <meta name="description" content="Dự án hợp tác chiến lược Lắp Đặt 247 - Giải pháp hậu mãi toàn quốc cho ngành hàng gia dụng điện tử.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Brand Palette
+                        'brand-primary': '#008C9E',   // Teal
+                        'brand-secondary': '#005F6A', // Deep Teal
+                        'brand-accent': '#F5A623',    // Orange
+                        'brand-light': '#F4F6F8',     // Background Light
+                        'brand-dark': '#2E2E2E',      // Text Dark
+                        
+                        // Utilities
+                        'text-gray': '#6B7280',
+                    },
+                    letterSpacing: {
+                        'tightest': '-0.04em',
+                        'tighter': '-0.02em',
+                    },
+                    cursor: {
+                        none: 'none',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lenis Smooth Scroll Setup */
+        html.lenis {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            mix-blend-mode: difference; 
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid white;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        body:hover .cursor-outline.hovered {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 140, 158, 0.2); /* Tint Teal on hover */
+            border-color: transparent;
+        }
+
+        /* Text Reveal Utilities */
+        .line-mask {
+            overflow: hidden;
+        }
+        .line-text {
+            transform: translateY(100%);
+            display: block;
+        }
+
+        /* Magnetic Button */
+        .btn-magnetic {
+            display: inline-block;
+            transition: transform 0.2s linear;
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-dark selection:bg-brand-primary selection:text-white cursor-none">
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-200 transition-transform duration-300" id="navbar">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="group hover-trigger">
+                    <div class="text-xs font-medium text-text-gray mb-0.5 tracking-widest uppercase">Dự án hợp tác</div>
+                    <div class="text-xl font-bold tracking-tighter leading-none group-hover:text-brand-primary transition-colors">
+                        LẮP ĐẶT 247<span class="text-brand-primary">.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-12 text-sm font-medium">
+                    <a href="#analysis" class="hover-trigger hover:text-brand-primary transition-colors relative group">
+                        THỰC TRẠNG
+                        <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-brand-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#solution" class="hover-trigger hover:text-brand-primary transition-colors relative group">
+                        GIẢI PHÁP & GIÁ TRỊ
+                        <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-brand-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#roadmap" class="hover-trigger hover:text-brand-primary transition-colors relative group">
+                        ĐỊNH HƯỚNG
+                        <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-brand-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <!-- Button uses Brand Secondary (Deep Teal) -->
+                    <a href="#contact" class="hover-trigger btn-magnetic px-6 py-3 bg-brand-secondary text-white hover:bg-brand-primary transition-colors rounded-none overflow-hidden relative">
+                        <span class="relative z-10">KẾT NỐI</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden p-2 -mr-2 text-brand-dark hover:text-brand-primary transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="square" stroke-linejoin="miter" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-500 cubic-bezier(0.7, 0, 0.3, 1) md:hidden pt-32 px-6">
+            <div class="flex flex-col gap-8 text-3xl font-bold tracking-tight">
+                <a href="#analysis" class="menu-link line-mask"><span class="line-text">Thực Trạng</span></a>
+                <a href="#solution" class="menu-link line-mask"><span class="line-text">Giải Pháp & Giá Trị</span></a>
+                <a href="#roadmap" class="menu-link line-mask"><span class="line-text">Định Hướng</span></a>
+                <a href="#contact" class="menu-link line-mask text-brand-primary"><span class="line-text">Kết Nối</span></a>
+            </div>
+            <button id="close-menu" class="absolute top-6 right-6 p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Trang 1) -->
+    <header class="pt-32 pb-24 lg:pt-48 lg:pb-32 border-b border-gray-200 bg-white relative overflow-hidden">
+        <!-- Abstract Background Shape (Teal Tint) -->
+        <div class="absolute top-0 right-0 w-[40vw] h-[40vw] rounded-full bg-brand-primary blur-3xl opacity-10 translate-x-1/3 -translate-y-1/3 pointer-events-none" data-speed="0.5"></div>
+
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-8">
+                
+                <!-- Main Typography -->
+                <div class="lg:col-span-8">
+                    <div class="line-mask mb-6">
+                        <p class="hero-text text-sm md:text-base font-medium text-brand-primary tracking-widest uppercase flex items-center gap-3 line-text">
+                            <span class="w-8 h-[1px] bg-brand-primary block"></span>
+                            ĐỐI TÁC DỊCH VỤ CỦA DSS
+                        </p>
+                    </div>
+                    
+                    <!-- FIX: 
+                         1. Changed leading to 'tight' to control base spacing.
+                         2. INCREASED padding on masks to 'py-4' (16px) -> This is the critical fix to show all accents (dots below, accents above).
+                         3. Added '-my-2' to masks to counteract the padding, keeping lines visually close but technically tall enough to show accents.
+                    -->
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-wide leading-tight mb-8">
+                        <div class="line-mask py-4 -my-2"><span class="hero-title line-text">DỰ ÁN</span></div>
+                        <div class="line-mask py-4 -my-2"><span class="hero-title line-text">LẮP ĐẶT 247</span></div>
+                        <div class="line-mask py-4 -my-2"><span class="hero-title line-text text-text-gray text-4xl lg:text-6xl">HỢP TÁC CHIẾN LƯỢC.</span></div>
+                    </h1>
+                    
+                    <div class="line-mask max-w-xl">
+                        <p class="hero-desc text-lg md:text-xl text-text-gray leading-relaxed line-text">
+                            Giải pháp hậu mãi toàn quốc cho ngành hàng Gia dụng & Điện tử. Kết nối ngay khi khách cần.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Presenter Info -->
+                <div class="lg:col-span-4 flex flex-col justify-end">
+                    <div class="grid grid-cols-1 gap-y-12 stagger-stats opacity-0 translate-y-8">
+                        <div>
+                            <span class="block text-2xl font-bold mb-1">Phạm Ngọc Được</span>
+                            <span class="text-sm text-text-gray uppercase tracking-wider border-t border-gray-200 pt-2 block w-full">Người trình bày</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8">
+                             <div>
+                                <!-- Updated count-up target from 63 to 34 -->
+                                <span class="block text-4xl font-bold mb-1 count-up" data-target="34">0</span>
+                                <span class="text-sm text-text-gray uppercase tracking-wider border-t border-gray-200 pt-2 block w-full">Tỉnh Thành</span>
+                            </div>
+                             <div>
+                                <span class="block text-4xl font-bold mb-1">24/7</span>
+                                <span class="text-sm text-text-gray uppercase tracking-wider border-t border-gray-200 pt-2 block w-full">Hỗ trợ</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                             <a href="#contact" class="hover-trigger group inline-flex items-center text-brand-primary font-semibold border-b-2 border-brand-primary pb-0.5 hover:text-brand-dark hover:border-brand-dark transition-colors">
+                                Liên hệ hợp tác
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANALYSIS & SOLUTION SECTION (Trang 2, 3, 4) -->
+    <section id="analysis" class="py-24 lg:py-32">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight split-reveal">Vấn Đề & Giải Pháp</h2>
+                <p class="text-text-gray max-w-md text-right md:text-left">
+                    Bán hàng toàn quốc - Nhưng dịch vụ vẫn còn "Địa phương".
+                </p>
+            </div>
+
+            <!-- Content List -->
+            <div class="flex flex-col gap-24 lg:gap-32">
+
+                <!-- CARD 1: VẤN ĐỀ (Trang 2) -->
+                <article class="project-card group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-t border-gray-200 pt-12">
+                    <div class="lg:col-span-1 hidden lg:block">
+                        <!-- Number uses Accent (Orange) -->
+                        <span class="text-xs font-bold text-brand-accent">01</span>
+                    </div>
+                    
+                    <div class="lg:col-span-4 flex flex-col h-full justify-between project-info transform translate-y-8 opacity-0">
+                        <div>
+                            <p class="text-sm font-medium text-text-gray mb-3 uppercase tracking-wider">Thị Trường</p>
+                            <h3 class="text-3xl md:text-4xl font-bold mb-6 group-hover:text-brand-primary transition-colors duration-500">Thách Thức Mở Rộng</h3>
+                            <p class="text-text-gray leading-relaxed mb-8">
+                                Sự bùng nổ của TMĐT (Shopee, TikTok) giúp Shop bán hàng khắp 34 tỉnh thành. Nhưng làm sao để đảm bảo dịch vụ lắp đặt kịp thời, chuyên nghiệp cho khách ở mọi nơi?
+                            </p>
+                            <div class="space-y-4 border-l-2 border-brand-primary pl-6 my-8">
+                                <div><div class="text-lg font-bold">TMĐT Bùng nổ</div><div class="text-sm text-text-gray">Tiếp cận 34 tỉnh thành</div></div>
+                                <div><div class="text-lg font-bold">Rào cản lớn</div><div class="text-sm text-text-gray">Dịch vụ sau bán hàng</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 order-first lg:order-last project-image-container overflow-hidden bg-brand-light aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1200&h=900&fit=crop" 
+                             alt="E-commerce growth" 
+                             class="hover-trigger project-img object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 ease-out will-change-transform">
+                    </div>
+                </article>
+
+                <!-- CARD 2: THỰC TRẠNG (Trang 3) -->
+                <article class="project-card group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-t border-gray-200 pt-12">
+                    <div class="lg:col-span-1 hidden lg:block">
+                        <span class="text-xs font-bold text-brand-accent">02</span>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col h-full justify-between project-info transform translate-y-8 opacity-0">
+                        <div>
+                            <p class="text-sm font-medium text-text-gray mb-3 uppercase tracking-wider">Thực Trạng Các Bên</p>
+                            <h3 class="text-3xl md:text-4xl font-bold mb-6 group-hover:text-brand-primary transition-colors duration-500">Nỗi Đau Hiện Tại</h3>
+                            <ul class="space-y-6 text-text-gray leading-relaxed mb-8">
+                                <li>
+                                    <strong class="text-brand-dark block">Đại Lý / Shop:</strong> Khó tìm thợ, rủi ro cao, không theo dõi được tiến độ, bị giới hạn thị trường.
+                                </li>
+                                <li>
+                                    <strong class="text-brand-dark block">Thợ Kỹ Thuật:</strong> Thu nhập bấp bênh, thiếu công cụ quản lý, không có chính sách hỗ trợ.
+                                </li>
+                                <li>
+                                    <strong class="text-brand-dark block">Khách Hàng:</strong> Hoang mang, không biết ai lắp đặt, trải nghiệm mua hàng bị ngắt quãng.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 order-first lg:order-last project-image-container overflow-hidden bg-brand-light aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=900&fit=crop" 
+                             alt="Broken connection" 
+                             class="hover-trigger project-img object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 ease-out will-change-transform">
+                    </div>
+                </article>
+
+                <!-- CARD 3: GIẢI PHÁP (Trang 4) -->
+                <article class="project-card group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-t border-gray-200 pt-12">
+                    <div class="lg:col-span-1 hidden lg:block">
+                        <span class="text-xs font-bold text-brand-accent">03</span>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col h-full justify-between project-info transform translate-y-8 opacity-0">
+                        <div>
+                            <p class="text-sm font-medium text-text-gray mb-3 uppercase tracking-wider">Giải Pháp Của Chúng Tôi</p>
+                            <h3 class="text-3xl md:text-4xl font-bold mb-6 group-hover:text-brand-primary transition-colors duration-500">Kết Nối Ngay Khi Khách Cần</h3>
+                            <p class="text-text-gray leading-relaxed mb-8">
+                                Giải pháp linh hoạt, đồng bộ và dễ triển khai cho mọi shop, đại lý và chuỗi bán hàng.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-4 py-2 bg-brand-light text-sm font-medium rounded-full">Không cần tuyển người</span>
+                                <span class="px-4 py-2 bg-brand-light text-sm font-medium rounded-full">Không cần mở chi nhánh</span>
+                                <span class="px-4 py-2 bg-brand-light text-sm font-medium rounded-full">Không xử lý thủ công</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-8">
+                             <div class="text-2xl font-bold text-brand-primary">All-in-One Platform</div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 order-first lg:order-last project-image-container overflow-hidden bg-brand-light aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1200&h=900&fit=crop" 
+                             alt="Solution App Interface" 
+                             class="hover-trigger project-img object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 ease-out will-change-transform">
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MECHANISM & VALUE SECTION (Trang 5 & 6) -->
+    <section id="solution" class="bg-brand-light py-24 lg:py-32 relative overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12">
+                
+                <!-- Sticky Left: Cơ chế vận hành (Trang 5) -->
+                <div class="lg:col-span-5">
+                    <div class="sticky top-32" id="about-sticky">
+                        <div class="aspect-[4/3] overflow-hidden bg-gray-200 mb-8 max-w-sm relative">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" 
+                                 alt="Operation Mechanism" 
+                                 class="w-full h-full object-cover grayscale contrast-110" data-speed="0.8">
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Cơ Chế Vận Hành</h3>
+                        <p class="text-text-gray mb-6 leading-relaxed font-medium">
+                            Tự động phân đơn – Nhanh chóng & Minh bạch
+                        </p>
+                        <ul class="space-y-4 text-sm text-text-gray mb-8">
+                            <li class="flex gap-3">
+                                <span class="font-bold text-brand-dark min-w-[80px]">Đại Lý:</span>
+                                Tạo & quản lý đơn (Web/App).
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="font-bold text-brand-dark min-w-[80px]">Kỹ Thuật:</span>
+                                Nhận đơn theo khu vực (Partner App).
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="font-bold text-brand-dark min-w-[80px]">Khách:</span>
+                                Theo dõi & Đánh giá (Zalo Mini App).
+                            </li>
+                        </ul>
+                        <div class="p-4 bg-white border border-gray-200 text-sm italic">
+                            "Khách đặt hàng → Đại lý tạo đơn → Hệ thống phân đơn → Thợ đến lắp."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrolling Right: Giá trị cho Đại Lý (Trang 6) -->
+                <div class="lg:col-span-6 lg:col-start-7">
+                    <div class="mb-20">
+                        <h3 class="text-lg font-bold uppercase tracking-widest mb-8 border-b border-gray-200 pb-4">Giá Trị Cho Đại Lý & Shop</h3>
+                        
+                        <!-- Value Item 01 -->
+                        <div class="career-item group py-6 border-b border-gray-200 hover:bg-white transition-colors opacity-0 translate-x-8">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <h4 class="text-xl font-bold">Tăng Khả Năng Chốt Đơn</h4>
+                                <span class="text-sm font-bold text-brand-accent">01</span>
+                            </div>
+                            <p class="text-text-gray text-sm max-w-lg mt-2">
+                                Khách hàng ưu tiên mua ở nơi có "dịch vụ lắp đặt ngay". Biến đơn bán hàng thành gói dịch vụ hoàn chỉnh.
+                            </p>
+                        </div>
+
+                        <!-- Value Item 02 -->
+                        <div class="career-item group py-6 border-b border-gray-200 hover:bg-white transition-colors opacity-0 translate-x-8">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <h4 class="text-xl font-bold">Mở Rộng Thị Trường</h4>
+                                <span class="text-sm font-bold text-brand-accent">02</span>
+                            </div>
+                            <p class="text-text-gray text-sm max-w-lg mt-2">
+                                Bán hàng đi các tỉnh xa nhờ hệ thống DSS phân phối thợ. Tạo thêm doanh thu từ dịch vụ hậu mãi.
+                            </p>
+                        </div>
+
+                        <!-- Value Item 03 -->
+                        <div class="career-item group py-6 border-b border-gray-200 hover:bg-white transition-colors opacity-0 translate-x-8">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <h4 class="text-xl font-bold">Kiểm Soát Hiệu Suất</h4>
+                                <span class="text-sm font-bold text-brand-accent">03</span>
+                            </div>
+                            <p class="text-text-gray text-sm max-w-lg mt-2">
+                                Theo dõi KPI từng thợ, từng khu vực. Xem đánh giá thực tế từ khách hàng.
+                            </p>
+                        </div>
+
+                        <!-- Value Item 04 -->
+                        <div class="career-item group py-6 border-b border-gray-200 hover:bg-white transition-colors opacity-0 translate-x-8">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <h4 class="text-xl font-bold">Quản Lý Tập Trung</h4>
+                                <span class="text-sm font-bold text-brand-accent">04</span>
+                            </div>
+                            <p class="text-text-gray text-sm max-w-lg mt-2">
+                                Một giao diện duy nhất quản lý toàn bộ: Khách – Sản phẩm – Thợ – Đơn lắp. Xuất báo cáo tài chính dễ dàng.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT & ROADMAP (Trang 7 & 8) -->
+    <section id="roadmap" class="py-24 lg:py-32 border-t border-gray-200">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <span class="text-sm font-medium text-brand-primary uppercase tracking-widest block">Giá trị & Định hướng</span>
+                <p class="text-text-gray text-sm mt-2 md:mt-0">Lợi ích cho hệ sinh thái</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card: Khách Hàng -->
+                <div class="testimonial-card p-8 bg-brand-light hover:bg-brand-secondary hover:text-white transition-colors duration-500 group opacity-0 translate-y-8 h-full flex flex-col">
+                    <h4 class="text-xl font-bold mb-4">Khách Hàng Cuối</h4>
+                    <p class="text-base leading-relaxed mb-6 text-text-gray group-hover:text-gray-200">
+                        Mua - Giao - Lắp liền mạch. Biết rõ ai đến lắp, được đánh giá chất lượng.
+                    </p>
+                    <div class="border-t border-gray-200 group-hover:border-white/20 pt-4 mt-auto">
+                        <p class="font-bold">Trải nghiệm & Yên tâm</p>
+                        <p class="text-sm text-text-gray group-hover:text-gray-300">Minh bạch dịch vụ</p>
+                    </div>
+                </div>
+
+                <!-- Card: Kỹ Thuật Viên -->
+                <div class="testimonial-card p-8 bg-brand-light hover:bg-brand-secondary hover:text-white transition-colors duration-500 group opacity-0 translate-y-8 h-full flex flex-col">
+                    <h4 class="text-xl font-bold mb-4">Kỹ Thuật Viên</h4>
+                    <p class="text-base leading-relaxed mb-6 text-text-gray group-hover:text-gray-200">
+                        Nguồn đơn ổn định từ hệ sinh thái DSS. Chủ động chọn khu vực và thời gian.
+                    </p>
+                    <div class="border-t border-gray-200 group-hover:border-white/20 pt-4 mt-auto">
+                        <p class="font-bold">Thu nhập & Bền vững</p>
+                        <p class="text-sm text-text-gray group-hover:text-gray-300">Được bảo vệ quyền lợi</p>
+                    </div>
+                </div>
+
+                <!-- Card: Lộ Trình -->
+                <!-- Highlight Card uses Brand Primary (Teal) -->
+                <div class="testimonial-card p-8 bg-brand-primary/10 hover:bg-brand-primary hover:text-white transition-colors duration-500 group opacity-0 translate-y-8 h-full flex flex-col">
+                    <h4 class="text-xl font-bold mb-4 text-brand-primary group-hover:text-white">Lộ Trình Triển Khai</h4>
+                    <ul class="space-y-3 mb-6 text-sm">
+                        <li class="flex gap-2">
+                            <span class="font-bold">01:</span> Vận hành Zalo Mini App + Hệ thống Đại lý & Thợ.
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="font-bold">02:</span> Tích hợp AI phân đơn & Đào tạo trực tuyến.
+                        </li>
+                    </ul>
+                    <div class="border-t border-brand-primary/20 group-hover:border-white/20 pt-4 mt-auto">
+                        <p class="font-bold">Mục tiêu</p>
+                        <p class="text-sm group-hover:text-blue-100 text-brand-primary">Nền tảng hậu mãi mặc định tại Việt Nam</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / END (Trang 9) -->
+    <!-- Footer uses Brand Secondary (Deep Teal) for solid, stable look -->
+    <section id="contact" class="py-24 lg:py-32 bg-brand-secondary text-white relative">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-8">
+                    <!-- Removed "Lời kết" text as requested -->
+                    <h2 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none mb-12">
+                        TRÂN TRỌNG<br/>
+                        CẢM ƠN!
+                    </h2>
+                    
+                    <div class="space-y-2">
+                        <p class="text-xl font-medium">Cam kết của chúng tôi:</p>
+                        <p class="text-gray-300">Hỗ trợ kỹ thuật 24/7 - Cập nhật liên tục - Minh bạch tài chính.</p>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-4 flex flex-col justify-end gap-8">
+                    <div>
+                        <span class="block text-gray-400 text-sm mb-2 uppercase tracking-wider">Hợp tác cùng Lắp Đặt 247</span>
+                        <div class="flex flex-col gap-2 text-lg font-medium">
+                            <a href="#" class="hover-trigger hover:text-brand-accent transition-colors">Đăng ký Đại Lý ↗</a>
+                            <a href="#" class="hover-trigger hover:text-brand-accent transition-colors">Đăng ký Partner ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Register GSAP Plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Initialize Lenis (Smooth Scroll)
+        // Using standard Lenis initialization
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            if (cursorDot) {
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+            }
+
+            // Outline follows with lag/ease using GSAP
+            if (cursorOutline) {
+                gsap.to(cursorOutline, {
+                    x: posX,
+                    y: posY,
+                    duration: 0.15,
+                    ease: "power2.out",
+                    overwrite: 'auto' // Important: prevent stacking
+                });
+            }
+        });
+
+        // Hover Effect for Cursor
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+        hoverTriggers.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                if(cursorOutline) cursorOutline.classList.add('hovered');
+            });
+            link.addEventListener('mouseleave', () => {
+                if(cursorOutline) cursorOutline.classList.remove('hovered');
+            });
+        });
+
+        // 3. Hero Animations (Line Reveal)
+        const timeline = gsap.timeline();
+        
+        timeline
+            .to('.hero-text', { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.1 })
+            .to('.hero-title', { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.15 }, "-=0.8")
+            .to('.hero-desc', { y: '0%', duration: 1, ease: 'power3.out' }, "-=0.6")
+            .to('.stagger-stats', { autoAlpha: 1, y: 0, duration: 1, ease: 'power2.out' }, "-=0.5");
+
+        // Count Up Animation for Stats
+        gsap.utils.toArray('.count-up').forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const proxy = { value: 0 }; // Proxy object to tween
+
+            gsap.to(proxy, {
+                value: target,
+                duration: 2,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: counter,
+                    start: 'top 90%',
+                },
+                onUpdate: function() {
+                    counter.textContent = Math.round(this.targets()[0].value);
+                }
+            });
+        });
+
+        // 4. Project Card Parallax & Reveal
+        gsap.utils.toArray('.project-card').forEach(card => {
+            const imgContainer = card.querySelector('.project-image-container');
+            const img = card.querySelector('.project-img');
+            const info = card.querySelector('.project-info');
+
+            // Reveal Info on scroll
+            gsap.to(info, {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                }
+            });
+
+            // Parallax Effect for Image
+            if(img && imgContainer) {
+                gsap.fromTo(img, 
+                    { scale: 1.2 },
+                    {
+                        scale: 1,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: imgContainer,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: true,
+                        }
+                    }
+                );
+            }
+        });
+
+        // 5. About Section - Career Stagger (Giá Trị Đại Lý)
+        gsap.to('.career-item', {
+            opacity: 1,
+            x: 0,
+            stagger: 0.2,
+            duration: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '#solution',
+                start: 'top 60%',
+            }
+        });
+
+        // 6. Testimonials Stagger (Giá Trị & Định Hướng)
+        gsap.to('.testimonial-card', {
+            opacity: 1,
+            y: 0,
+            stagger: 0.2,
+            duration: 0.8,
+            ease: 'back.out(1.7)',
+            scrollTrigger: {
+                trigger: '#roadmap',
+                start: 'top 70%',
+            }
+        });
+
+        // 7. Magnetic Button Effect
+        const magnets = document.querySelectorAll('.btn-magnetic');
+        magnets.forEach((magnet) => {
+            magnet.addEventListener('mousemove', function(e) {
+                const bounding = magnet.getBoundingClientRect();
+                const magnetsStrength = 40;
+                
+                // Calculate distance from center
+                const newX = ((e.clientX - bounding.left) / magnet.offsetWidth) - 0.5;
+                const newY = ((e.clientY - bounding.top) / magnet.offsetHeight) - 0.5;
+
+                // Move button
+                gsap.to(magnet, {
+                    duration: 1,
+                    x: newX * magnetsStrength,
+                    y: newY * magnetsStrength,
+                    ease: 'power4.out',
+                    overwrite: 'auto'
+                });
+            });
+
+            magnet.addEventListener('mouseleave', function(e) {
+                gsap.to(magnet, {
+                    duration: 1,
+                    x: 0,
+                    y: 0,
+                    ease: 'elastic.out(1, 0.3)',
+                    overwrite: 'auto'
+                });
+            });
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            if(!mobileMenu) return;
+            const isClosed = mobileMenu.classList.contains('translate-x-full');
+            if (isClosed) {
+                mobileMenu.classList.remove('translate-x-full');
+                // Animate links in
+                gsap.to('.menu-link .line-text', {
+                    y: '0%',
+                    duration: 0.8,
+                    stagger: 0.1,
+                    delay: 0.3,
+                    ease: 'power4.out'
+                });
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                // Reset links
+                gsap.set('.menu-link .line-text', { y: '100%' });
+            }
+        }
+
+        if(menuBtn) menuBtn.addEventListener('click', toggleMenu);
+        if(closeBtn) closeBtn.addEventListener('click', toggleMenu);
+        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+    </script>
+</body>
+</html>
